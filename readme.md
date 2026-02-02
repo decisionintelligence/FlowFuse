@@ -1,4 +1,4 @@
-Multi-View Ensemble for Time Series Anomaly Detection via Coupling Flows
+Adaptive Multi-View Ensemble for Time Series Anomaly Detection via Normalizing Flows
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)  [![PyTorch](https://img.shields.io/badge/PyTorch-2.4.1-blue)](https://pytorch.org/)  
 If you find this project helpful, please don't forget to give it a ⭐ Star to show your support. Thank you!
