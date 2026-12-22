@@ -22,9 +22,22 @@ Prepare Data. You can obtained the well pre-processed datasets from [OneDrive](h
 
 ### Train and evaluate model
 
-We provide the experiment scripts for all benchmarks under the folder `./scripts/multivariate_detection`, and `./scripts/univariate_detection`. For example, you can reproduce an experiment result as the following:
+Run commands from the repository root after preparing the dataset. The primary reproduction protocol uses automatic periodic windows and the uniform mean of raw negative log-likelihood scores from four coupling flows (`E=4`), with two coupling layers (`Lc=2`), adaptive fusion disabled, and seed 42. It does not use percentile-rank fusion or test-set selection.
+
+To reproduce all benchmarks with this protocol:
 
 ```shell
-sh ./scripts/FlowFuse.sh
+bash scripts/FlowFuse.sh
 ```
-For our model, a uniform set of parameters is adopted for the evaluation of all datasets
+
+### Dataset-specific reproduction
+
+The `scripts/flowfuse/` directory provides isolated entry points for individual benchmarks. Each script reads `dataset/anomaly_detect/DETECT_META.csv`, validates the expected series coverage before training, and then runs score and label reports sequentially.
+
+```shell
+bash scripts/flowfuse/NYC.sh
+```
+
+Available scripts are `GAIA.sh`, `NAB.sh`, `NASA-SMAP.sh`, `YAHOO.sh`, `MITDB.sh`, `NYC.sh`, `SVDB_uni.sh`, `SVDB_multi.sh`, `NASA-MSL.sh`, `PSM.sh`, `MGAB.sh`, and `LTDB.sh`. `NASA-SMAP-new` and `NASA-MSL-new` are the metadata names used by the NASA scripts; SVDB has separate univariate and multivariate entry points. Artifacts are written to `score/flowfuse/<slug>` and `label/flowfuse/<slug>`; these output directories are excluded from Git.
+
+The metadata path can be overridden with `FLOWFUSE_META`; GPU IDs, worker count, and timeout can be overridden with `GPUS`, `NUM_WORKERS`, and `TIMEOUT` (defaults: `0`, `1`, and `60000`). A missing metadata file, an empty selection, or a coverage mismatch aborts the script before training rather than silently falling back to the full dataset.

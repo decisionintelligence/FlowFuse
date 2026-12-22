@@ -9,14 +9,14 @@ from typing import Dict, Tuple, Optional, List
 from scipy.fft import fft, fftfreq
 from scipy.signal import find_peaks
 
-from ts_benchmark.baselines.self_impl.FlowFuse.layers.clustering_module import ClusteringModule
-from ts_benchmark.baselines.self_impl.FlowFuse.layers.reconstruction_module import (
+from ts_benchmark.baselines.flowfuse.layers.clustering_module import ClusteringModule
+from ts_benchmark.baselines.flowfuse.layers.reconstruction_module import (
     TimeTransformerReconstructionModule, FrequencyTransformerReconstructionModule
 )
-from ts_benchmark.baselines.self_impl.FlowFuse.layers.coupling_flow import (
+from ts_benchmark.baselines.flowfuse.layers.coupling_flow import (
     CouplingFlowEnsemble, RankingBasedScoreFusion
 )
-from ts_benchmark.baselines.self_impl.FlowFuse.utils.tools import (
+from ts_benchmark.baselines.flowfuse.utils.tools import (
     create_optimizer_scheduler, train_epoch, normalize_scores,
     get_module_config, create_windows, create_multivariate_windows,
     reverse_windowing, reverse_windowing_multivariate, EarlyStopping
@@ -37,10 +37,10 @@ DEFAULT_FlowFuse_HYPER_PARAMS = {
     "activation": "elu",
     "n_heads": 8,
     "fft_mode": "fft",
-    "num_flows": 5,
+    "num_flows": 4,
     "coupling_num_layers": 2,
     "coupling_hidden_dims": [12, 12],
-    "use_adaptive_fusion": True,
+    "use_adaptive_fusion": False,
     "train_uncertainty_percentile": 100.0,
     "test_uncertainty_percentile": 100.0,
     "variance_threshold": 1e-5,

@@ -1,0 +1,21 @@
+# Experiment outputs and generated reports: keep this repository code-only.
+/results/
+/extra_result/
+/docs/results/
+/docs/figures/main_table.png
+/score/
+/label/
+
+# Local datasets are supplied separately by each reproducer.
+/dataset/
+
+# Runtime logs and local environments.
+*.log
+.venv/
+venv/
+.env
+
+# Python and macOS artifacts.
+__pycache__/
+*.py[cod]
+.DS_Store

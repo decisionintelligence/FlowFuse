@@ -144,7 +144,7 @@ class CouplingFlowEnsemble(nn.Module):
     def train_flows_independently(self, data: torch.Tensor, config: dict,
                                   criterion_fn=None, subset_ratio: float = 0.8):
         from torch.utils.data import TensorDataset, DataLoader
-        from ts_benchmark.baselines.self_impl.MSFlow.utils.tools import (
+        from ts_benchmark.baselines.flowfuse.utils.tools import (
             create_optimizer_scheduler, train_epoch, EarlyStopping
         )
 
